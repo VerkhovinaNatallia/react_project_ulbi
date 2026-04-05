@@ -1,10 +1,10 @@
-import Counter from "./components/Counter";
+import ClassCounter from "./components/ClassComponents";
 
 function App() {
  
   return (
     <div className="App">
-      <Counter/>
+      <ClassCounter/>
     </div>
   );
 }
