@@ -2,6 +2,8 @@ import { useState } from 'react';
 import PostItem from './components/PostItem';
 import './styles/App.css'
 import PostList from './components/PostList';
+import MyInput from './components/UI/input/MyInput';
+import MyButton from './components/UI/button/MyButton';
 
 
 function App() {
@@ -9,20 +11,26 @@ function App() {
     {id:1, title:'JavaScript', body:'description'},
     {id:2, title:'JavaScript', body:'description'},
     {id:3, title:'JavaScript', body:'description'},
-    {id:4, title:'JavaScript', body:'description'},
-    {id:5, title:'JavaScript', body:'description'},
-  ])
-   const [posts2, setPosts2] = useState([
-    {id:1, title:'Pyton', body:'description'},
-    {id:2, title:'Pyton', body:'description'},
-    {id:3, title:'Pyton', body:'description'},
-    {id:4, title:'Pyton', body:'description'},
-    {id:5, title:'Pyton', body:'description'},
-  ])
+  ]);
+  const [title, setTitle] = useState('');
+
+  const addNewPost = (e) => {
+    e.preventDefault();
+    console.log(title)
+  }
   return (
     <div className="App">
-    <PostList posts={posts} title='Список постов1:'/>
-    <PostList posts={posts2} title='Список постов2:'/>
+    <form>
+      <MyInput 
+          value= {title}
+          type="text"
+          placeholder='Название поста'
+          onChange= {e => setTitle(e.target.value)}
+          />
+      <MyInput type="text" placeholder='Описание поста' />
+      <MyButton onClick={addNewPost}>Создание поста </MyButton>
+    </form>
+    <PostList posts={posts} title = 'Посты про JS'/>
     </div>
   );
 }
