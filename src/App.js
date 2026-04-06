@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import PostItem from './components/PostItem';
+import { useRef, useState } from 'react';
 import './styles/App.css'
 import PostList from './components/PostList';
 import MyInput from './components/UI/input/MyInput';
@@ -13,10 +12,12 @@ function App() {
     {id:3, title:'JavaScript', body:'description'},
   ]);
   const [title, setTitle] = useState('');
-
+    
+  const bodyInputRef = useRef();
   const addNewPost = (e) => {
     e.preventDefault();
-    console.log(title)
+    console.log(title);
+    console.log(bodyInputRef.current.value)
   }
   return (
     <div className="App">
@@ -26,8 +27,12 @@ function App() {
           type="text"
           placeholder='Название поста'
           onChange= {e => setTitle(e.target.value)}
-          />
-      <MyInput type="text" placeholder='Описание поста' />
+      />
+      <MyInput 
+          type="text" 
+          placeholder='Описание поста'
+          ref = {bodyInputRef}
+           />
       <MyButton onClick={addNewPost}>Создание поста </MyButton>
     </form>
     <PostList posts={posts} title = 'Посты про JS'/>
