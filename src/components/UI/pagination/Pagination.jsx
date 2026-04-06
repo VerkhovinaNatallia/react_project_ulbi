@@ -1,18 +1,20 @@
 import { getPagesArray } from "../../../utils/pages";
 
-function Pagination({page, changePage, totalPages}) {
-     //Сделать useMemo.
-      let pagesArray = getPagesArray(totalPages);
-    return ( 
-          <div className="page__wrapper">
-           {pagesArray.map(p => 
-            <span 
-              onClick={() => changePage(p)}
-              key={p} 
-              className={page === p ? 'page page__current' : 'page'}>{p}</span>
-        )}
-      </div>
-     );
+function Pagination({ page, changePage, totalPages }) {
+  let pagesArray = getPagesArray(totalPages);
+  return (
+    <div className="page__wrapper">
+      {pagesArray.map((p) => (
+        <span
+          onClick={() => changePage(p)}
+          key={p}
+          className={page === p ? "page page__current" : "page"}
+        >
+          {p}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 export default Pagination;

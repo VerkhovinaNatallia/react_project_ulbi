@@ -8,4 +8,3 @@ export function MyButton({ children, ...props }) {
     </button>
   );
 }
-

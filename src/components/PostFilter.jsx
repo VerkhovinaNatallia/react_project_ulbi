@@ -1,28 +1,29 @@
-import React from 'react'
-import { MyInput } from './UI/input/MyInput'
-import MySelect from './UI/select/MySelect'
+import React from "react";
+import { MyInput } from "./UI/input/MyInput";
+import MySelect from "./UI/select/MySelect";
 
-
-function PostFilter({filter, setFilter}) {
-
+function PostFilter({ filter, setFilter }) {
   return (
-          <div>
+    <div>
       <MyInput
-      value={filter.query}
-      onChange={e => setFilter({...filter,query:e.target.value})}
-       placeholder = "Поиск..."/>
+        value={filter.query}
+        onChange={(e) => setFilter({ ...filter, query: e.target.value })}
+        placeholder="Поиск..."
+      />
       <MySelect
-        value = {filter.sort}
-         onChange={selectedSort => setFilter({...filter,sort:selectedSort})}
+        value={filter.sort}
+        onChange={(selectedSort) =>
+          setFilter({ ...filter, sort: selectedSort })
+        }
         // onChange={sortPosts}
-        defaultValue='Сортировка'
+        defaultValue="Сортировка"
         options={[
-          {value:'title', name:'По названию'},
-          {value:'body', name:'По описанию'},
+          { value: "title", name: "По названию" },
+          { value: "body", name: "По описанию" },
         ]}
       />
-      </div>
-  )
+    </div>
+  );
 }
 
-export default PostFilter
+export default PostFilter;
