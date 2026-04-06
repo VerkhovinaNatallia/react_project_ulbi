@@ -8,13 +8,17 @@ import { MyButton } from './components/UI/button/MyButton';
 import { usePosts } from './components/hooks/usePosts';
 import PostService from './API/PostService';
 import Loader from './components/UI/Loader/Loader';
+import { useFetching } from './components/hooks/useFetching';
 
 
 function App() {
   const [posts, setPosts] = useState([]);
   const [filter, setFilter] = useState({ sort:'', query:''})
   const [modal, setModal] = useState(false)
-  const [isPostsLoading, setIsPostsLoading]= useState(false);
+  const [fetchPosts, isPostsLoading, postError] = useFetching(async() => {
+    const posts = await PostService.getAll();
+    setPosts(posts);
+  })
 
   const sortedAndSearchedPosts = usePosts(posts, filter.sort, filter.query);
 
@@ -26,16 +30,7 @@ function App() {
     setPosts([...posts, newPost]);
     setModal(false)
   }
-
-  async function fetchPosts() {
-    setIsPostsLoading(true);
-    setTimeout(async()=>{
-    const posts = await PostService.getAll();
-    setPosts(posts);
-    setIsPostsLoading(false);
-    }, 1000 )
-
-  }
+ 
   const removePost = (post) => {
     setPosts(posts.filter(p => p.id !== post.id))
   }
@@ -50,6 +45,9 @@ function App() {
       </MyModal>
       <hr style={{margin:'15px 0'}}/>
       <PostFilter filter={filter} setFilter={setFilter}/>
+      {postError &&
+      <h1>Произола ошибка</h1>
+      }
       {isPostsLoading
       ?<div style = {{display: 'flex', justifyContent :'center', marginTop: 50}}><Loader/></div>
       :<PostList remove = {removePost} posts={sortedAndSearchedPosts} title = 'Посты про JS'/>
